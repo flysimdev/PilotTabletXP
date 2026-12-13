@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pilot Tablet User Guide</title>
+<meta name="description" content="User Guide for Pilot Tablet, a free electronic flight bag (EFB) plugin for X-Plane 12 by FlySimDev: moving map, charts, flight planning, weather, checklists and logbook, inside the sim and on any phone or tablet.">
+<link rel="icon" href="img/icon.svg">
+<link rel="stylesheet" href="docs.css">
+</head>
+<body>
+
+<aside class="sidebar">
+  <a class="brand" href="#top"><img src="img/icon.svg" alt=""><b>Pilot Tablet</b></a>
+  <p class="by">User Guide · v<span data-version>1.0.0</span> · by <a href="https://github.com/flysimdev">FlySimDev</a></p>
+  <a class="dl" href="https://github.com/flysimdev/PilotTabletXP/releases/latest">Download the plugin</a>
+  <a class="dl alt" href="https://github.com/flysimdev/PilotTabletXP/releases/latest/download/PilotTablet-User-Guide.pdf">This guide as PDF</a>
+  <nav>
+    <div class="grp">Getting started</div>
+    <a href="#about">What Pilot Tablet does</a>
+    <a href="#requirements">Requirements</a>
+    <a href="#install">Installation</a>
+    <a href="#quick-start">Quick start</a>
+    <a href="#in-sim">The tablet inside X-Plane</a>
+    <a href="#devices">Phones, tablets and a second PC</a>
+    <div class="grp">The tablet</div>
+    <a href="#layout">Screen layout</a>
+    <a href="#map">Map</a>
+    <a class="sub" href="#map-layers">Layers and base maps</a>
+    <a class="sub" href="#map-airspaces">Airspaces</a>
+    <a class="sub" href="#map-diagrams">Airport diagrams</a>
+    <a class="sub" href="#map-cards">Tapping the map</a>
+    <a href="#plan">Plan</a>
+    <a class="sub" href="#plan-navlog">Navigation log</a>
+    <a class="sub" href="#plan-vfr">VFR plans</a>
+    <a href="#airports">Airports</a>
+    <a href="#charts">Charts</a>
+    <a class="sub" href="#charts-place">Placing a chart on the map</a>
+    <a href="#weather">Weather</a>
+    <a href="#perf">Perf</a>
+    <a href="#checklist">Checklist</a>
+    <a href="#notes">Notes</a>
+    <a href="#aircraft">Aircraft</a>
+    <a href="#log">Log</a>
+    <a href="#settings">Settings</a>
+    <div class="grp">Reference</div>
+    <a href="#example-flight">A complete flight</a>
+    <a href="#hotkeys">Hotkeys and commands</a>
+    <a href="#custom-checklists">Writing your own checklists</a>
+    <a href="#files">Where your files are stored</a>
+    <a href="#config">Network and config.json</a>
+    <a href="#troubleshooting">Troubleshooting</a>
+    <a href="#faq">FAQ</a>
+    <a href="#support">Support Pilot Tablet</a>
+  </nav>
+</aside>
+
+<main id="top">
+<div class="content">
+
+<header class="cover">
+  <p class="eyebrow">FlySimDev · User Guide</p>
+  <h1>Pilot Tablet</h1>
+  <p class="tagline">Your electronic flight bag for X-Plane 12: in the cockpit, on your iPad, or both.</p>
+  <img class="hero" src="img/map.png" alt="Pilot Tablet moving map with a flight plan from Warsaw to Kraków">
+  <p class="meta">Version <span data-version>1.0.0</span> · Free plugin for X-Plane 12.1+ · Windows, macOS, Linux</p>
+  <p class="print-only">Online version of this guide: flysimdev.github.io/PilotTabletXP · Download: github.com/flysimdev/PilotTabletXP<br>
+  For flight simulation use only. Not for real-world navigation.</p>
+</header>
+
+<section class="toc-print">
+  <h2>Contents</h2>
+  <ol>
+    <li><a href="#about">What Pilot Tablet does</a></li>
+    <li><a href="#requirements">Requirements</a></li>
+    <li><a href="#install">Installation</a></li>
+    <li><a href="#quick-start">Quick start</a></li>
+    <li><a href="#in-sim">The tablet inside X-Plane</a></li>
+    <li><a href="#devices">Phones, tablets and a second PC</a></li>
+    <li><a href="#layout">Screen layout</a></li>
+    <li><a href="#map">Map</a></li>
+    <li><a href="#plan">Plan</a></li>
+    <li><a href="#airports">Airports</a></li>
+    <li><a href="#charts">Charts</a></li>
+    <li><a href="#weather">Weather</a></li>
+    <li><a href="#perf">Perf</a></li>
+    <li><a href="#checklist">Checklist</a></li>
+    <li><a href="#notes">Notes</a></li>
+    <li><a href="#aircraft">Aircraft</a></li>
+    <li><a href="#log">Log</a></li>
+    <li><a href="#settings">Settings</a></li>
+    <li><a href="#example-flight">A complete flight, step by step</a></li>
+    <li><a href="#hotkeys">Hotkeys and X-Plane commands</a></li>
+    <li><a href="#custom-checklists">Writing your own checklists</a></li>
+    <li><a href="#files">Where your files are stored</a></li>
+    <li><a href="#config">Network, security and config.json</a></li>
+    <li><a href="#troubleshooting">Troubleshooting</a></li>
+    <li><a href="#faq">Frequently asked questions</a></li>
+    <li><a href="#support">Support Pilot Tablet</a></li>
+  </ol>
+</section>
+
+<!-- ================================================================== -->
+<h2 id="about"><span class="num">1</span>What Pilot Tablet does</h2>
+
+<p class="lead">Real pilots fly with a tablet: a moving map, charts, the flight plan, weather,
+checklists and the logbook in one place. In X-Plane, these are usually spread over several
+websites, PDF files and a notepad, and you have to leave the cockpit to reach them.</p>
+
+<p>Pilot Tablet puts all of it into one app that you can use in two ways, at the same time:</p>
+<ul>
+  <li><b>Inside X-Plane</b> (Windows): a tablet window that you show and hide with a key or a
+  joystick button. Move it, resize it, pop it out to a second monitor, or use it in VR.</li>
+  <li><b>On a real device</b>: an iPad, Android tablet, phone, or a browser on another
+  monitor or PC, connected over your home network.</li>
+</ul>
+<p>Every screen shows the same flight plan, notes and checklist progress. Change the plan on
+the iPad, and the tablet in the cockpit shows it too.</p>
+
+<div class="warn"><p>Pilot Tablet is made for flight simulation. Never use it for real-world
+navigation or flight planning.</p></div>
+
+<div class="features">
+  <div><b>Moving map</b><span>Airports, navaids, waypoints, airways, airspaces with floor and ceiling, trend vector, range rings, ruler.</span></div>
+  <div><b>Airport diagrams</b><span>Taxiways, gates and runways from your installed scenery, with your aircraft on them.</span></div>
+  <div><b>Flight planning</b><span>SID / STAR / approach, route strings, live navigation log with winds, TOC/TOD, fuel and times.</span></div>
+  <div><b>Send to X-Plane</b><span>Loads the plan into the default FMS, GNS and G1000; saves an .fms file for add-on FMCs.</span></div>
+  <div><b>Charts</b><span>FAA (US) and ChartFox (worldwide) charts, your own PDFs and manuals, charts placed on the map.</span></div>
+  <div><b>Weather</b><span>X-Plane and real-world METAR / TAF, decoded, plus winds and temperatures aloft.</span></div>
+  <div><b>Performance</b><span>Weights and fuel, set fuel and payload, fuel planner, six flight calculators.</span></div>
+  <div><b>Checklists</b><span>C172, A320 family, 737NG, generic GA and jet; picked for your aircraft. Write your own.</span></div>
+  <div><b>Notes</b><span>Clearance (CRAFT) and ATIS templates, a scratchpad and a sketch pad.</span></div>
+  <div><b>Flight log</b><span>Automatic out / off / on / in times, landing rate and G with a rating, CSV export.</span></div>
+  <div><b>Aircraft & sim</b><span>Radios, transponder, pushback, ground service, pause, sim rate, time of day, reposition.</span></div>
+  <div><b>IFR / VFR mode</b><span>VFR mode shows only what a VFR flight needs. Dark, light and red night mode.</span></div>
+</div>
+
+<!-- ================================================================== -->
+<h2 id="requirements"><span class="num">2</span>Requirements</h2>
+<table>
+  <tr><th>What</th><th>Needed</th></tr>
+  <tr><td>Simulator</td><td><b>X-Plane 12.1 or newer</b></td></tr>
+  <tr><td>Tablet inside X-Plane</td><td><b>Windows 10 or 11, 64-bit</b></td></tr>
+  <tr><td>macOS and Linux</td><td>The plugin runs on macOS (Intel and Apple Silicon) and Linux. Use the tablet on a phone, tablet or browser; the window <i>inside</i> X-Plane is Windows only for now.</td></tr>
+  <tr><td>Phone or tablet</td><td>Any recent browser (Safari, Chrome, Edge, Firefox). The device and the X-Plane PC must be on the <b>same network</b>.</td></tr>
+  <tr><td>Internet</td><td>Optional. Needed for map backgrounds, online charts and real-world weather. Navigation data, airport diagrams and the flight plan work offline.</td></tr>
+  <tr><td>Disk space</td><td>About 400 MB on Windows (the in-sim tablet brings its own browser engine), a few MB on macOS and Linux.</td></tr>
+</table>
+
+<!-- ================================================================== -->
+<h2 id="install"><span class="num">3</span>Installation</h2>
+<ol class="steps">
+  <li><b>Download</b> the latest <code>PilotTablet-v<span data-version>1.0.0</span>.zip</code> from
+  <a href="https://github.com/flysimdev/PilotTabletXP/releases/latest">github.com/flysimdev/PilotTabletXP/releases</a> and unzip it.
+  Inside is a folder called <code>PilotTabletXP</code> and this guide.</li>
+  <li><b>Copy the whole <code>PilotTabletXP</code> folder</b> into the plugins folder of X-Plane:
+  <span class="path"><code>X-Plane 12</code> › <code>Resources</code> › <code>plugins</code></span>. It should end up like this:
+<pre><code>X-Plane 12/
+  Resources/
+    plugins/
+      PilotTabletXP/
+        win_x64/      Windows (includes cef/ for the tablet inside X-Plane)
+        mac_x64/      macOS (Intel and Apple Silicon)
+        lin_x64/      Linux
+        web/          the tablet app
+        checklists/   built-in checklists
+        charts/</code></pre></li>
+  <li><b>Start X-Plane.</b> Open the <span class="ui">Plugins</span> menu: you should see <span class="ui">FSD Pilot Tablet</span>.</li>
+  <li>If <b>Windows Firewall</b> asks, allow X-Plane on <b>private</b> networks. Without that, phones and tablets can't connect.</li>
+</ol>
+
+<div class="note"><p><b>Mac users:</b> macOS may block plugins downloaded from the internet. If
+Pilot Tablet does not appear in the Plugins menu, or macOS says it "cannot be opened", open
+<i>Terminal</i> and run this (adjust the path if X-Plane is somewhere else), then restart X-Plane:</p>
+<pre><code>xattr -dr com.apple.quarantine "/Applications/X-Plane 12/Resources/plugins/PilotTabletXP"</code></pre></div>
+
+<div class="tip"><p>The Windows folder is large because the in-sim tablet brings its own copy of
+Chromium, the engine behind Chrome. X-Plane already runs its own Chromium and the two can't share
+one process, so the tablet runs in a small helper program, <code>PilotTabletWeb.exe</code>. It
+starts and stops with X-Plane on its own; if it ever crashes, X-Plane keeps running and the
+tablet restarts.</p></div>
+
+<h3>Updating</h3>
+<p>Close X-Plane, delete the old <code>PilotTabletXP</code> folder from <code>Resources/plugins</code> (in version 1.0.0 it was called <code>PilotTablet</code>), and copy in the new one.
+Your plans, notes, logbook, charts, checklists and hotkeys are kept, because they live in
+<code>X-Plane 12/Output/PilotTablet</code> (see <a href="#files">Where your files are stored</a>).
+If you created <code>PilotTabletXP/config.json</code>, copy it into the new folder too.</p>
+
+<h3>Uninstalling</h3>
+<p>Close X-Plane and delete <code>Resources/plugins/PilotTabletXP</code>. To remove your data as well, delete <code>X-Plane 12/Output/PilotTablet</code>.</p>
+
+<!-- ================================================================== -->
+<h2 id="quick-start"><span class="num">4</span>Quick start</h2>
+<ol class="steps">
+  <li>Start a flight. Open <span class="ui">Plugins › FSD Pilot Tablet › Show / hide tablet</span>. The tablet opens inside X-Plane on the <span class="ui">Map</span> page.</li>
+  <li>Give it a key: open <span class="ui">Settings › Hotkeys</span>, click <span class="ui">Assign key</span> next to
+  <span class="ui">Show / hide tablet</span> and press a key combination, for example <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>.</li>
+  <li>Open <span class="ui">Plan</span>. Enter the departure and arrival airports, pick runways and procedures, and add a route.
+  Tap <span class="ui">Send to X-Plane</span> to load it into the FMS.</li>
+  <li>Fly. The map follows your aircraft, the navigation log shows the active leg, and the flight log records your times and landing by itself.</li>
+  <li>Want it on your iPad or phone? Open <span class="ui">Plugins › FSD Pilot Tablet › Show connection window (QR code)</span> and scan the code with the device.</li>
+</ol>
+<p>For a full walk-through with every step, see <a href="#example-flight">A complete flight, step by step</a>.</p>
+
+<!-- ================================================================== -->
+<h2 id="in-sim"><span class="num">5</span>The tablet inside X-Plane</h2>
+<div class="note"><p>The tablet window inside X-Plane is available on <b>Windows</b>. On macOS and
+Linux the window says so and shows the address to open in a browser instead.</p></div>
+<ul>
+  <li><b>Show and hide</b> it with your hotkey or joystick button, or with <span class="ui">Plugins › FSD Pilot Tablet › Show / hide tablet</span>.</li>
+  <li><b>Move</b> it by dragging the title bar; <b>resize</b> it by dragging the edges. Size and position are remembered.</li>
+  <li><b>Typing:</b> click into a text field and the keyboard goes to the tablet. Press <kbd>Esc</kbd> or click outside the
+  field to give the keyboard back to X-Plane, so your sim keys keep working.</li>
+  <li><b>Second monitor:</b> the pop-out button in the tablet's top bar, or <span class="ui">Pop tablet out / back in</span> in the menu,
+  moves the tablet into its own window. Press it again to bring it back.</li>
+  <li><b>VR:</b> the tablet opens as a VR window automatically.</li>
+  <li><b>Blank or stuck page:</b> use <span class="ui">Plugins › FSD Pilot Tablet › Reload tablet</span>.</li>
+</ul>
+
+<h3>The plugin menu</h3>
+<table>
+  <tr><th>Plugins › FSD Pilot Tablet ›</th><th>What it does</th></tr>
+  <tr><td class="ui">Show / hide tablet</td><td>Opens or closes the tablet inside X-Plane.</td></tr>
+  <tr><td class="ui">Pop tablet out / back in</td><td>Moves the tablet to its own OS window (for a second monitor) and back.</td></tr>
+  <tr><td class="ui">Reload tablet</td><td>Reloads the tablet page.</td></tr>
+  <tr><td class="ui">Show connection window (QR code)</td><td>Shows the address and QR code for other devices, the number of connected devices and the navigation data status.</td></tr>
+  <tr><td class="ui">Open tablet in browser</td><td>Opens the tablet in your normal browser on the X-Plane PC.</td></tr>
+  <tr><td class="ui">Restart web server</td><td>Restarts the tablet's web server, for example after changing the port.</td></tr>
+  <tr><td class="ui">Support FlySimDev (donate)</td><td>Opens the donation page.</td></tr>
+  <tr><td class="ui">More by FlySimDev (GitHub)</td><td>Opens FlySimDev's other plugins and tools.</td></tr>
+</table>
+
+<!-- ================================================================== -->
+<h2 id="devices"><span class="num">6</span>Phones, tablets and a second PC</h2>
+<ol class="steps">
+  <li>In X-Plane open <span class="ui">Plugins › FSD Pilot Tablet › Show connection window (QR code)</span>.</li>
+  <li>Scan the QR code with the device's camera, or type the address shown in the window into its browser. It looks like <code>http://192.168.1.25:8787</code>.</li>
+  <li>On an iPad or Android device, use <span class="ui">Share › Add to Home Screen</span>. The tablet then opens full-screen like an app, and the screen stays awake.</li>
+</ol>
+<p>On the X-Plane PC itself, <span class="ui">Open tablet in browser</span> opens it in your normal browser. You can connect as many devices as you like.</p>
+<div class="phones">
+  <figure><img src="img/phone-map.png" alt="Map on a phone"><figcaption>On a phone, pages are in a tab bar at the bottom.</figcaption></figure>
+  <figure><img src="img/phone-checklist.png" alt="Checklist on a phone"><figcaption><span class="ui">More</span> opens the other pages.</figcaption></figure>
+</div>
+<div class="tip"><p>Settings such as theme, units and IFR/VFR mode are stored on each device, so your iPad can use
+light mode while the in-sim tablet stays dark. The flight plan, notes, checklist progress and logbook are shared by all devices.</p></div>
+
+<!-- ================================================================== -->
+<h2 id="layout"><span class="num">7</span>Screen layout</h2>
+<figure><img src="img/map.png" alt="Pilot Tablet screen layout"><figcaption>The top bar with flight data, the page rail on the left, and the map tools on the right.</figcaption></figure>
+
+<h3>Top bar</h3>
+<ul>
+  <li><b>Pilot Tablet</b> with a dot that is green while the tablet is connected to X-Plane, and the <span class="ui">Donate</span> button.</li>
+  <li><b>Flight data:</b> ground speed (GS), altitude (ALT), vertical speed (V/S), track (TRK), the <b>next waypoint</b> with distance and time, and the <b>destination</b> with distance and ETA.</li>
+  <li><b>IFR / VFR</b> switch (see <a href="#plan-vfr">VFR plans</a>).</li>
+  <li><b>Clock:</b> UTC (Z) and local sim time.</li>
+  <li><b>Moon button:</b> red night mode for dark cockpits. Set its strength in <span class="ui">Settings › Display</span>.</li>
+</ul>
+
+<h3>Pages</h3>
+<p>On a tablet or PC, the pages are on the left: <span class="ui">Map</span>, <span class="ui">Plan</span>, <span class="ui">Airports</span>,
+<span class="ui">Charts</span>, <span class="ui">Weather</span>, <span class="ui">Perf</span>, <span class="ui">Checklist</span>, <span class="ui">Notes</span>,
+<span class="ui">Aircraft</span>, <span class="ui">Log</span> and <span class="ui">Settings</span>. On a phone, the first four are in the bottom tab bar and the rest are under <span class="ui">More</span>.</p>
+
+<h3>Themes and night mode</h3>
+<div class="pair">
+  <figure><img src="img/light.png" alt="Light theme"><figcaption>Light theme (<span class="ui">Settings › Display › Theme</span>) with the Light base map.</figcaption></figure>
+  <figure><img src="img/night.png" alt="Night mode"><figcaption>Red night mode (moon button) for night flights.</figcaption></figure>
+</div>
+
+<!-- ================================================================== -->
+<h2 id="map"><span class="num">8</span>Map</h2>
+<p>The moving map shows your aircraft with a <b>2-minute trend vector</b> (where you will be in two
+minutes at the current speed and track), the <b>track you have flown</b>, range rings, and your
+flight plan with leg courses, altitude constraints, and the planned <b>top of climb (TOC)</b> and
+<b>top of descent (TOD)</b>. The box in the bottom left shows the wind, height above ground, outside air temperature and QNH.</p>
+
+<h3>Map tools</h3>
+<table>
+  <tr><th>Button (right side, top to bottom)</th><th>What it does</th></tr>
+  <tr><td class="ui">Follow aircraft</td><td>Keeps the map centred on your aircraft. Dragging the map turns it off; tap it to come back.</td></tr>
+  <tr><td class="ui">Layers</td><td>Base map, overlays, airspaces and placed charts (see below).</td></tr>
+  <tr><td class="ui">Map legend</td><td>Explains every symbol on the map.</td></tr>
+  <tr><td class="ui">Measure distance</td><td>The ruler: tap points to measure distance and bearing. Tap the button again to stop.</td></tr>
+  <tr><td class="ui">Show whole route</td><td>Zooms out to the whole flight plan.</td></tr>
+  <tr><td class="ui">Zoom in / Zoom out</td><td>Also with two fingers or the mouse wheel.</td></tr>
+</table>
+<p>The <b>search box</b> in the top left finds airports, VORs, NDBs and waypoints by identifier or name.</p>
+
+<h3 id="map-layers">Layers and base maps</h3>
+<div class="pair">
+  <figure><img src="img/map-layers.png" alt="Layers panel"><figcaption>The <span class="ui">Layers</span> panel.</figcaption></figure>
+  <figure><img src="img/map-legend.png" alt="Map legend"><figcaption>The <span class="ui">Map legend</span>.</figcaption></figure>
+</div>
+<ul>
+  <li><b>Base map:</b> Dark, Light, Street, Terrain, Satellite or Offline (no background, no internet needed).</li>
+  <li><b>Overlays:</b> airports; VOR / NDB; waypoints (zoom 9+); low and high airways; airport diagrams (zoom 13+); placed charts; flown track; range rings; labels.</li>
+  <li><b>Airspaces:</b> see the next section.</li>
+  <li><b>Placed charts:</b> each chart you placed on the map, with an on/off switch, an opacity slider and <span class="ui">Blend with map</span> (see <a href="#charts-place">Placing a chart on the map</a>).</li>
+</ul>
+
+<h3 id="map-airspaces">Airspaces</h3>
+<p>Airspaces come from X-Plane's own data (or Navigraph's, if you have a Navigraph update installed) and are labelled with
+class, floor and ceiling, for example <code>C / 3500-22500 MSL</code>. In <span class="ui">Layers</span> you can switch each class A to G on or off,
+control zones (CTR) separately, and restricted (R), danger (Q) and prohibited (P) areas. Classes A and G are off by default because they cover large areas.</p>
+<figure><img src="img/map-airspace.png" alt="Airspaces on the Terrain base map"><figcaption>Airspaces and the flight plan on the Terrain base map.</figcaption></figure>
+<div class="tip"><p><b>Long-press</b> the map (right-click with a mouse) to list every airspace at that point, with its floor and ceiling.</p></div>
+
+<h3 id="map-diagrams">Airport diagrams</h3>
+<p>Zoom in to an airport (zoom 13 or more) and Pilot Tablet draws its diagram from the scenery
+installed in X-Plane: runways, taxiways with their names, aprons and gates. Your aircraft taxis
+on it, so it works as a taxi chart for every airport you have, including add-on sceneries.</p>
+<div class="pair">
+  <figure><img src="img/map-diagram.png" alt="Airport diagram"><figcaption>Kraków (EPKK) on the Dark base map, aircraft at a gate.</figcaption></figure>
+  <figure><img src="img/map-satellite.png" alt="Airport diagram on satellite imagery"><figcaption>The same diagram on the Satellite base map.</figcaption></figure>
+</div>
+
+<h3 id="map-cards">Tapping the map</h3>
+<p>Tap any symbol for an info card with the distance and bearing from your aircraft and buttons for what you can do with it:</p>
+<table>
+  <tr><th>You tap</th><th>Buttons on the card</th></tr>
+  <tr><td>An airport</td><td><span class="ui">Info</span> (opens <a href="#airports">Airports</a>), <span class="ui">Departure</span>, <span class="ui">Arrival</span>, <span class="ui">Alternate</span>, <span class="ui">Diagram</span> (zooms to the diagram)</td></tr>
+  <tr><td>A VOR, NDB or waypoint</td><td><span class="ui">Add to route</span>, <span class="ui">Insert next</span> (as the next waypoint, for a "direct to"), <span class="ui">Tune NAV1</span> / <span class="ui">Tune ADF</span></td></tr>
+  <tr><td>A waypoint of your plan</td><td><span class="ui">Remove from route</span></td></tr>
+  <tr><td>A gate or parking spot</td><td><span class="ui">Move aircraft here</span></td></tr>
+  <tr><td>Any other point (long-press / right-click)</td><td><span class="ui">Add user waypoint</span>, <span class="ui">Measure from here</span>, and the list of airspaces at that point</td></tr>
+</table>
+
+<!-- ================================================================== -->
+<h2 id="plan"><span class="num">9</span>Plan</h2>
+<figure><img src="img/plan.png" alt="Flight plan page"><figcaption>An IFR plan from Warsaw (EPWA) to Kraków (EPKK) with SID, STAR and ILS approach.</figcaption></figure>
+
+<h3>Building a plan</h3>
+<ol class="steps">
+  <li><b>Departure:</b> enter the airport (ICAO), choose the runway, then the <b>SID</b> and its transition.</li>
+  <li><b>Arrival:</b> enter the airport, choose the landing runway, the <b>STAR</b> and its transition, and the <b>approach</b> and its transition.
+  The lists only show procedures for the runway you chose. Procedures come from X-Plane's navigation data (CIFP).</li>
+  <li><b>Route:</b> enter the alternate, the cruise altitude, and an ICAO <b>route string</b>, for example <code>EVINA DCT KUKAM</code>. Tap <span class="ui">Parse route</span>. Airways are expanded into their waypoints; lat/lon waypoints are allowed.
+  <span class="ui">Copy route</span> rebuilds the route string from the waypoints you have.</li>
+  <li><b>Waypoints:</b> add more with the <span class="ui">Add waypoint</span> box above the navigation log, or from the map. Use the arrows to reorder them and the bin to delete.</li>
+</ol>
+
+<h4>Runway extensions</h4>
+<p><span class="ui">Climb-out extension (nm)</span> adds a point that distance past the end of the departure runway, and
+<span class="ui">Final approach extension (nm)</span> adds a final approach point that distance before the landing threshold, on a 3° glide path.
+They are useful without procedures (for example on a VFR flight). A final approach extension is not used together with an approach, because the approach already defines the final.</p>
+
+<h4>Planning profile</h4>
+<p>The navigation log uses a profile for your aircraft: cruise TAS, fuel flow, climb and descent rates, and climb and descent TAS.
+Pilot Tablet picks defaults for a jet, turboprop or light aircraft from the maximum take-off weight; change them to match your aircraft.</p>
+
+<h4>Buttons at the top</h4>
+<table>
+  <tr><th>Button</th><th>What it does</th></tr>
+  <tr><td class="ui">Send to X-Plane</td><td>Loads the plan, with SID, STAR and approach, into X-Plane's default FMS, GNS 430/530 and G1000. It is also saved as <code>Output/FMS plans/DEP-ARR.fms</code>.</td></tr>
+  <tr><td class="ui">Save .fms</td><td>Only saves the <code>.fms</code> file, for add-on FMCs that load flight plans from <code>Output/FMS plans</code> (for example the Zibo 737).</td></tr>
+  <tr><td class="ui">Save / Open</td><td>Save the plan under a name, and open saved plans.</td></tr>
+  <tr><td class="ui">Reverse</td><td>Turns the plan around for the flight back.</td></tr>
+  <tr><td class="ui">Clear</td><td>Starts a new, empty plan.</td></tr>
+</table>
+
+<h3 id="plan-navlog">Navigation log</h3>
+<figure><img src="img/plan-navlog.png" alt="Navigation log"><figcaption>The navigation log. The active leg is highlighted; TOC and TOD are shown in blue.</figcaption></figure>
+<p>The summary above it shows the distance, time en route, trip fuel, fuel at the destination, cruise altitude and number of waypoints. Each row of the log is one waypoint:</p>
+<table>
+  <tr><th>Column</th><th>Meaning</th></tr>
+  <tr><td>WPT</td><td>Waypoint and the procedure or airway it belongs to.</td></tr>
+  <tr><td>ALT</td><td>Planned altitude. Coloured values are constraints from the procedure (<code>+FL180</code> at or above, <code>-FL090</code> at or below).</td></tr>
+  <tr><td>CRS</td><td>True course of the leg (magnetic course below it).</td></tr>
+  <tr><td>WCA</td><td>Wind correction angle: + steer right of course, − steer left (into the wind).</td></tr>
+  <tr><td>VAR</td><td>Magnetic variation (east −, west +).</td></tr>
+  <tr><td>HDG</td><td>Magnetic heading to fly, and the ground speed (GS) on that leg.</td></tr>
+  <tr><td>LEG / TOTAL</td><td>Leg distance and distance flown so far.</td></tr>
+  <tr><td>ETE / ETA</td><td>Time for the leg and estimated time of arrival (UTC).</td></tr>
+  <tr><td>FUEL</td><td>Fuel remaining at the waypoint.</td></tr>
+</table>
+<p>Headings and ground speeds use the winds aloft X-Plane reports, at each leg's planned altitude. Far from the aircraft they are an estimate.</p>
+
+<h3 id="plan-vfr">VFR plans</h3>
+<p>Switch the top bar to <span class="ui">VFR</span>. The plan becomes simple: departure, destination, alternate, cruise altitude and a waypoint-by-waypoint route.
+There are no SIDs, STARs, approaches or route strings, and procedures already in a plan are ignored (a link lets you remove them).
+The map hides airways and IFR waypoints, the Charts page hides procedures, and winds aloft stop at FL180.</p>
+<figure><img src="img/plan-vfr.png" alt="VFR flight plan"><figcaption>The same flight in VFR mode.</figcaption></figure>
+
+<!-- ================================================================== -->
+<h2 id="airports"><span class="num">10</span>Airports</h2>
+<p>Search by ICAO, IATA or name, or see the airports of your flight plan and the nearest airports with their distance and bearing.</p>
+<figure><img src="img/airport-home.png" alt="Nearest airports"><figcaption>Flight plan airports and the nearest airports.</figcaption></figure>
+<p>An airport shows:</p>
+<ul>
+  <li><b>Information:</b> name, city, IATA code, elevation, transition altitude and level, position, and buttons to make it the <span class="ui">Departure</span>, <span class="ui">Arrival</span> or <span class="ui">Alternate</span>, show its <span class="ui">Diagram</span> or <span class="ui">Charts</span>.</li>
+  <li><b>Weather:</b> the current METAR, decoded.</li>
+  <li><b>Runways:</b> length, surface, lighting, ILS frequency and course, displaced thresholds, and the headwind / tailwind and crosswind on each runway end, with the <b>into-wind</b> runway marked. <span class="ui">Line up here</span> moves your aircraft onto that runway.</li>
+  <li><b>Parking:</b> all gates and stands, with a filter; <span class="ui">Move here</span> moves your aircraft there.</li>
+  <li><b>Frequencies:</b> tap to set COM1 or COM2 standby (or NAV1 for ILS).</li>
+</ul>
+<figure><img src="img/airport.png" alt="Airport details"><figcaption>Kraków (EPKK): runways with wind components, parking and weather.</figcaption></figure>
+
+<!-- ================================================================== -->
+<h2 id="charts"><span class="num">11</span>Charts</h2>
+<p>The Charts page opens for the airport you type in the top right, or for your departure, arrival and alternate (the chips at the top).
+It has the <b>live airport diagram</b>, <b>online charts</b>, <b>procedures</b> from your navigation data, <b>your own charts</b>, and <b>documents</b> such as the POH.</p>
+<figure><img src="img/charts.png" alt="Charts page"><figcaption>Charts for Kraków: procedures from the navigation data and folders for your own charts.</figcaption></figure>
+
+<h3>Online charts: FAA and ChartFox</h3>
+<p>Switch the source at the top of the online charts box:</p>
+<ul>
+  <li><b>FAA</b>: all US terminal procedures and airport diagrams (d-TPP), free, no account. The chart index (about 16 MB) downloads once per 28-day cycle, and charts you open are kept on disk.</li>
+  <li><b>ChartFox</b>: official charts for airports worldwide. Needs a free <a href="https://chartfox.org">ChartFox</a> account: tap <span class="ui">Sign in with ChartFox</span> (also in <span class="ui">Settings › Online charts</span>). The sign-in page opens in the browser on the X-Plane PC. Your sign-in stays on the PC; tablets don't need an account.</li>
+</ul>
+<p>With <span class="ui">Auto</span> (in Settings), Pilot Tablet uses ChartFox when you are signed in and FAA otherwise.
+Charts are grouped into Airport, SID, STAR, Approach and Other. Tap the pin to <b>pin</b> a chart for one-tap access during the flight.</p>
+<div class="pair">
+  <figure><img src="img/charts-faa.png" alt="FAA charts"><figcaption>FAA charts for San Francisco (KSFO).</figcaption></figure>
+  <figure><img src="img/chart-viewer.png" alt="Chart viewer"><figcaption>The chart viewer with <span class="ui">Place on map</span> and <span class="ui">Pin</span>.</figcaption></figure>
+</div>
+
+<h3>Procedures</h3>
+<p>Approaches, SIDs and STARs from your navigation data, for every airport in the world. Tap one to see its legs with course, distance,
+altitude and speed constraints and the final approach fix (FAF) and missed approach point (MAP). Choose a transition, then:</p>
+<ul>
+  <li><span class="ui">Show on map</span> draws the procedure on the map.</li>
+  <li><span class="ui">Use in flight plan</span> puts it into your plan.</li>
+</ul>
+<div class="pair">
+  <figure><img src="img/procedure.png" alt="Procedure details"><figcaption>The ILS 25 approach at Kraków.</figcaption></figure>
+  <figure><img src="img/procedure-map.png" alt="Procedure on the map"><figcaption>The same approach shown on the map.</figcaption></figure>
+</div>
+<div class="note"><p>Procedures are generated from X-Plane's navigation data. They are not a substitute for official charts.</p></div>
+
+<h3>Your own charts and documents</h3>
+<ul>
+  <li>Put <b>PDF, PNG or JPG</b> charts into <code>X-Plane 12/Output/PilotTablet/charts/&lt;ICAO&gt;/</code>, for example <code>charts/EPKK/</code>. They appear under <span class="ui">Charts for EPKK</span>.</li>
+  <li>Put aircraft manuals (POH, FCOM, QRH) into <code>…/charts/DOCS/</code>. They appear under <span class="ui">Documents</span> for every airport.</li>
+</ul>
+<p>Charts open full-screen in the viewer. Zoom and pan with your fingers or the mouse; PDF charts also have page navigation, search and drawing tools for notes on the chart.</p>
+
+<h3 id="charts-place">Placing a chart on the map</h3>
+<p>Any chart (FAA, ChartFox or your own) can be laid over the moving map, so you see your aircraft on the chart.</p>
+<ol class="steps">
+  <li>Open the chart and tap <span class="ui">Place on map</span>.</li>
+  <li>Tap a spot on the chart, then the same spot on the map. Do this for two points, far apart. The yellow runway-end dots snap to the exact
+  thresholds from X-Plane's airport data, so for an airport diagram, two runway ends are all it takes. Airports, navaids and waypoints snap too,
+  and the search box finds them by name.</li>
+  <li>Check the live preview and tap <span class="ui">Save</span>. Tap <span class="ui">Point 1</span> or <span class="ui">Point 2</span> to move one.</li>
+</ol>
+<p>On the map, <span class="ui">Layers › Placed charts</span> switches the charts on or off, one by one, with an opacity slider and <span class="ui">Blend with map</span>,
+which drops the chart's paper colour so the map shows through. Placements are shared by all your devices.</p>
+<div class="tip"><p>Only charts drawn to scale line up: airport diagrams and parking charts are ideal; approach charts line up in the plan view only.
+Charts marked NOT TO SCALE, like most SIDs and STARs, can't be placed meaningfully.</p></div>
+
+<!-- ================================================================== -->
+<h2 id="weather"><span class="num">12</span>Weather</h2>
+<figure><img src="img/weather.png" alt="Weather page"><figcaption>Conditions at the aircraft, winds aloft, and METAR / TAF for your airports.</figcaption></figure>
+<ul>
+  <li><b>At aircraft:</b> wind, outside air temperature with ISA deviation, QNH, altimeter setting, visibility and clouds.</li>
+  <li><b>Winds & temperatures aloft</b> at 13 levels from X-Plane's weather, with ISA deviation. Your current level is highlighted.</li>
+  <li><b>Stations:</b> your departure and arrival airports are shown automatically; add more with <span class="ui">Add station (ICAO)</span>. Each station has the METAR from X-Plane's weather, decoded (wind, visibility, ceiling, clouds, temperature, QNH) with the flight category (VFR, MVFR, IFR, LIFR), plus the <b>real-world METAR and TAF</b> from aviationweather.gov.</li>
+</ul>
+
+<!-- ================================================================== -->
+<h2 id="perf"><span class="num">13</span>Perf</h2>
+<figure><img src="img/perf.png" alt="Performance page"><figcaption>Weights, fuel and payload, the fuel planner and the calculators.</figcaption></figure>
+<h3>Weight & fuel</h3>
+<p>Live empty weight, payload, fuel, zero-fuel weight and gross weight against the maximum take-off weight (MTOW), with the fuel in each tank.
+Set the fuel and payload with the fields or sliders and tap <span class="ui">Apply to aircraft</span>. Fuel is spread over the tanks by their size.</p>
+<div class="note"><p>Some study-level aircraft manage fuel and payload themselves and override these values. Use the aircraft's own EFB or FMC for them.</p></div>
+<h3>Fuel planner</h3>
+<p>Enter trip fuel (filled in from your flight plan), contingency %, alternate fuel, final reserve (minutes), extra and taxi fuel.
+You get the contingency, final reserve, minimum take-off fuel, <b>block fuel</b> and endurance. <span class="ui">Load block fuel</span> fuels the aircraft.</p>
+<h3>Calculators</h3>
+<table>
+  <tr><td class="ui">Crosswind</td><td>Headwind or tailwind, crosswind and gust crosswind for a runway heading, wind and gust.</td></tr>
+  <tr><td class="ui">Density altitude</td><td>Pressure and density altitude from field elevation, QNH and outside air temperature.</td></tr>
+  <tr><td class="ui">Top of descent</td><td>From the current and target altitude, ground speed and descent path angle: how far out to start down, and the descent rate.</td></tr>
+  <tr><td class="ui">True airspeed</td><td>TAS and Mach from indicated airspeed, pressure altitude and OAT (accurate below about 250 KIAS / FL250).</td></tr>
+  <tr><td class="ui">Unit converter</td><td>kg / lb, ft / m, nm / km, kt / km/h, hPa / inHg, °C / °F, and fuel volume to weight (litres, US gallons, AvGas).</td></tr>
+  <tr><td class="ui">Time / speed / distance</td><td>Any one of the three from the other two.</td></tr>
+</table>
+
+<!-- ================================================================== -->
+<h2 id="checklist"><span class="num">14</span>Checklist</h2>
+<figure><img src="img/checklist.png" alt="Checklist page"><figcaption>The A320 checklist, with progress per section.</figcaption></figure>
+<p>The checklist for your aircraft is picked automatically from its ICAO type. Built in: <b>Cessna 172</b>, <b>Airbus A318/A319/A320/A321</b>,
+<b>Boeing 737NG</b>, and <b>generic GA</b> and <b>generic jet</b> checklists. Choose another one from the list at the top.</p>
+<ul>
+  <li>Tap an item to check it, or use <span class="ui">Check next</span>, or press <kbd>Space</kbd>.</li>
+  <li><span class="ui">Next section</span> moves on; <span class="ui">Reset section</span> and <span class="ui">Reset all</span> start again.</li>
+  <li>The sections on the left show how many items are done; a finished section gets a tick.</li>
+  <li>Progress is saved and shared with your other devices.</li>
+</ul>
+<div class="tip"><p>Give <span class="ui">Check current checklist item</span> a key or a yoke button in <span class="ui">Settings › Hotkeys</span>.
+It checks the next item even while the tablet is hidden, and shows which item was checked, so you can run the checklist with your hands on the controls.</p></div>
+<p><span class="ui">Edit</span> changes a checklist and <span class="ui">New</span> starts your own; see <a href="#custom-checklists">Writing your own checklists</a>.</p>
+
+<!-- ================================================================== -->
+<h2 id="notes"><span class="num">15</span>Notes</h2>
+<figure><img src="img/notes.png" alt="Notes page"><figcaption>Clearance and ATIS templates and the scratchpad.</figcaption></figure>
+<ul>
+  <li><b>Clearance (CRAFT):</b> clearance limit, route / SID, altitude, departure frequency, squawk and other instructions.</li>
+  <li><b>ATIS:</b> information letter, time, runway, wind, visibility / weather, clouds, temperature / dew point and QNH.</li>
+  <li><b>Scratchpad:</b> free text for frequencies, taxi instructions and anything else. <span class="ui">Insert time</span> adds the current UTC time.</li>
+  <li><b>Sketch pad:</b> draw with your finger, a mouse or an Apple Pencil, with an eraser and <span class="ui">Clear</span>.</li>
+</ul>
+
+<!-- ================================================================== -->
+<h2 id="aircraft"><span class="num">16</span>Aircraft</h2>
+<figure><img src="img/aircraft.png" alt="Aircraft and sim page"><figcaption>Aircraft data, radios, ground operations and the simulator controls.</figcaption></figure>
+<ul>
+  <li><b>Aircraft:</b> name, type, registration, V-speeds (VSO, VS, VFE, VNO, VNE, MMO) and engines running.</li>
+  <li><b>Radios:</b> COM1, COM2, NAV1 and NAV2 with active and standby frequencies: type a frequency, <span class="ui">Set STBY</span>, and swap. Transponder code with <span class="ui">IDENT</span> and one-tap 7000, 2000 and 1200.</li>
+  <li><b>Ground operations:</b> <span class="ui">Push left</span>, <span class="ui">Push straight</span>, <span class="ui">Push right</span>, <span class="ui">Stop push</span>, ground service (fuel and GPU trucks) and parking brake.</li>
+  <li><b>Simulator:</b> pause / resume, sim speed, and time of day (Dawn, Morning, Noon, Dusk, Night).</li>
+  <li><b>Reposition:</b> choose an airport and move to a runway or a gate.</li>
+</ul>
+
+<!-- ================================================================== -->
+<h2 id="log"><span class="num">17</span>Log</h2>
+<figure><img src="img/log.png" alt="Flight log page"><figcaption>The current flight and the logbook.</figcaption></figure>
+<p>Your flights are recorded automatically, with nothing to start or stop:</p>
+<ul>
+  <li><b>Current flight:</b> phase, OUT (block off), OFF (take-off), ON (landing) and IN (block on) times, distance, maximum altitude and fuel used.</li>
+  <li><b>Last landing:</b> touchdown rate, G and a rating:</li>
+</ul>
+<table>
+  <tr><th>Rating</th><td>Butter</td><td>Smooth</td><td>Firm</td><td>Hard</td><td>Very hard</td></tr>
+  <tr><th>Touchdown rate</th><td>under 60 fpm</td><td>60–179 fpm</td><td>180–299 fpm</td><td>300–599 fpm</td><td>600 fpm or more</td></tr>
+</table>
+<ul>
+  <li><b>Logbook:</b> totals (flights, block time, air time, distance, landings) and every flight with date, aircraft, route, times and landing. <span class="ui">Export CSV</span> saves it for a spreadsheet.</li>
+</ul>
+
+<!-- ================================================================== -->
+<h2 id="settings"><span class="num">18</span>Settings</h2>
+<figure><img src="img/settings.png" alt="Settings page"><figcaption>Connection, flight mode, display and units.</figcaption></figure>
+<table>
+  <tr><th>Section</th><th>What's there</th></tr>
+  <tr><td class="ui">Connection</td><td>The address for other devices, the simulator, the navigation data in use (AIRAC cycle, number of airports and navaids, and where it comes from), devices connected and the plugin version.</td></tr>
+  <tr><td class="ui">Flight mode</td><td>IFR or VFR (also in the top bar).</td></tr>
+  <tr><td class="ui">Display</td><td>Dark or light theme, the night dimming level used by the moon button, and the update rate: <span class="ui">Eco</span>, <span class="ui">Normal</span> or <span class="ui">Smooth</span> (2, 5 or 10 updates per second). Use Eco on older tablets.</td></tr>
+  <tr><td class="ui">Units</td><td>Weight (kg / lb), altitude (ft / m), distance (nm / km), runway length (m / ft), pressure (hPa / inHg), temperature (°C / °F).</td></tr>
+  <tr><td class="ui">Hotkeys</td><td>Keys and joystick buttons for <span class="ui">Show / hide tablet</span> and <span class="ui">Check current checklist item</span> (see <a href="#hotkeys">Hotkeys</a>).</td></tr>
+  <tr><td class="ui">Online charts</td><td>Chart source (Auto, FAA, ChartFox), FAA status, and <span class="ui">Sign in with ChartFox</span> / <span class="ui">Disconnect</span>.</td></tr>
+  <tr><td class="ui">Your files</td><td>Where to put your charts, manuals and checklists.</td></tr>
+</table>
+<p>At the bottom: the plugin version, a link to FlySimDev and the <span class="ui">Donate</span> button.</p>
+
+<!-- ================================================================== -->
+<h2 id="example-flight"><span class="num">19</span>A complete flight, step by step</h2>
+<p>An IFR flight from Warsaw (EPWA) to Kraków (EPKK) in an A320, using every part of the tablet. The screenshots in this guide are from this flight.</p>
+<h3>Before engine start</h3>
+<ol class="steps">
+  <li><b>Airports:</b> search <code>EPWA</code>, open <span class="ui">Parking</span>, pick a gate and tap <span class="ui">Move here</span>.</li>
+  <li><b>Weather:</b> read the METAR and TAF for EPWA and EPKK. Note the wind for the runway choice.</li>
+  <li><b>Plan:</b> departure <code>EPWA</code> runway 15, SID <code>EVIN5D</code>; arrival <code>EPKK</code> runway 25, STAR <code>KUKA4G</code>, approach <code>ILS 25</code>;
+  alternate <code>EPKT</code>, cruise <code>24000</code>, route <code>EVINA DCT KUKAM</code> › <span class="ui">Parse route</span>.</li>
+  <li><b>Plan:</b> check the navigation log: distance, time, trip fuel, TOC and TOD. Tap <span class="ui">Send to X-Plane</span>.</li>
+  <li><b>Perf:</b> the fuel planner takes the trip fuel from the plan. Add your reserves, tap <span class="ui">Load block fuel</span>, set the payload and <span class="ui">Apply to aircraft</span>.</li>
+  <li><b>Charts:</b> pin the EPWA airport diagram and the EPKK ILS 25 chart.</li>
+  <li><b>Notes:</b> write down the clearance in the CRAFT template.</li>
+  <li><b>Checklist:</b> the A320 checklist is already selected. Work through <i>Cockpit preparation</i> and <i>Before start</i>.</li>
+</ol>
+<h3>Taxi and departure</h3>
+<ol class="steps">
+  <li><b>Aircraft:</b> tune COM1, set the squawk, and push back with <span class="ui">Push straight</span>.</li>
+  <li><b>Map:</b> zoom in to the airport: the diagram shows your aircraft, the taxiway names and the runway.</li>
+  <li>Use your <span class="ui">Check current checklist item</span> button for the taxi and before-takeoff checklists without opening the tablet.</li>
+</ol>
+<h3>En route</h3>
+<ol class="steps">
+  <li>Hide the tablet with your hotkey. The top bar shows the next waypoint and the ETA whenever you open it.</li>
+  <li><b>Map:</b> the trend vector shows where you'll be in 2 minutes; the airspaces show their floor and ceiling. Use <span class="ui">Insert next</span> on a waypoint for a shortcut.</li>
+  <li><b>Weather:</b> check the latest EPKK METAR before the top of descent.</li>
+  <li><b>Notes:</b> copy the ATIS.</li>
+</ol>
+<h3>Arrival and after landing</h3>
+<ol class="steps">
+  <li><b>Charts:</b> open the pinned ILS 25 chart. <span class="ui">Show on map</span> draws the approach on the map.</li>
+  <li><b>Airports:</b> check the wind components for runway 25.</li>
+  <li><b>Log:</b> after landing, see the touchdown rate and rating. At the gate, the flight is in the logbook.</li>
+</ol>
+
+<!-- ================================================================== -->
+<h2 id="hotkeys"><span class="num">20</span>Hotkeys and X-Plane commands</h2>
+<p>In <span class="ui">Settings › Hotkeys</span> (only when the tablet is served by the X-Plane plugin):</p>
+<ul>
+  <li><span class="ui">Assign key</span>: press a key combination, for example <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>T</kbd>. Pick one that X-Plane doesn't already use.</li>
+  <li><span class="ui">Assign button</span>: press a joystick or yoke button within <b>15 seconds</b>.</li>
+  <li><span class="ui">Change</span> and <span class="ui">Clear</span> change or remove a key or button.</li>
+</ul>
+<p>Keys work whenever the tablet isn't typing into a text field. Hotkeys are saved in <code>Output/PilotTablet/hotkeys.json</code>.</p>
+<div class="note"><p>Pick a joystick button that has no X-Plane binding, or both actions happen at once. Button numbers follow X-Plane's order of your devices:
+if you plug them in differently, assign the button again.</p></div>
+<p>You can also bind Pilot Tablet's commands in X-Plane's own <span class="ui">Settings › Keyboard</span> or <span class="ui">Joystick</span>: search for <b>"Pilot Tablet"</b>.</p>
+<table>
+  <tr><th>X-Plane command</th><th>What it does</th></tr>
+  <tr><td><code>pilottablet/toggle_tablet</code></td><td>Show / hide the tablet inside X-Plane</td></tr>
+  <tr><td><code>pilottablet/toggle_popout</code></td><td>Pop the tablet out to its own window / back in</td></tr>
+  <tr><td><code>pilottablet/reload_tablet</code></td><td>Reload the tablet page</td></tr>
+  <tr><td><code>pilottablet/check_checklist_item</code></td><td>Check the next unchecked checklist item</td></tr>
+  <tr><td><code>pilottablet/toggle_window</code></td><td>Show the QR-code connection window</td></tr>
+  <tr><td><code>pilottablet/open_browser</code></td><td>Open the tablet in your desktop browser</td></tr>
+</table>
+<p>On the Checklist page, <kbd>Space</kbd> checks the next item.</p>
+
+<!-- ================================================================== -->
+<h2 id="custom-checklists"><span class="num">21</span>Writing your own checklists</h2>
+<p>The easiest way is in the tablet: <span class="ui">Checklist › New</span> (or <span class="ui">Edit</span> on an existing one). Give it a name, enter the aircraft
+ICAO types it is for (for example <code>C172</code>, <code>B738</code>), and add sections, items and notes. Built-in checklists are never overwritten:
+saving one creates your own copy in <code>Output/PilotTablet/checklists/</code>.</p>
+<p>You can also write the JSON file yourself and put it in that folder:</p>
+<pre><code>{
+  "name": "My Cessna 172",
+  "aircraft": ["C172", "C72R"],
+  "sections": [
+    { "title": "Before start", "items": [
+      ["Parking brake", "SET"],
+      ["Fuel selector", "BOTH"],
+      { "note": "Check the fuel quantity visually before the first flight of the day." },
+      ["Beacon", "ON"]
+    ] },
+    { "title": "Before takeoff", "items": [
+      ["Flight controls", "FREE AND CORRECT"],
+      ["Trim", "TAKEOFF"]
+    ] }
+  ]
+}</code></pre>
+<p>Each item is <code>["Challenge", "RESPONSE"]</code>; <code>{ "note": "…" }</code> adds a note or caution. The <code>aircraft</code> list decides which aircraft the checklist is picked for automatically.</p>
+
+<!-- ================================================================== -->
+<h2 id="files"><span class="num">22</span>Where your files are stored</h2>
+<p>Everything you create lives in <code>X-Plane 12/Output/PilotTablet/</code>, so updating the plugin never deletes it.</p>
+<table>
+  <tr><th>What</th><th>Where</th></tr>
+  <tr><td>Your charts (PDF / PNG / JPG)</td><td><code>Output/PilotTablet/charts/&lt;ICAO&gt;/</code></td></tr>
+  <tr><td>Manuals (POH, FCOM, QRH)</td><td><code>Output/PilotTablet/charts/DOCS/</code></td></tr>
+  <tr><td>Your checklists</td><td><code>Output/PilotTablet/checklists/</code></td></tr>
+  <tr><td>Plans, notes, logbook, checklist progress, placed charts</td><td><code>Output/PilotTablet/store/</code></td></tr>
+  <tr><td>Hotkeys</td><td><code>Output/PilotTablet/hotkeys.json</code></td></tr>
+  <tr><td>Online chart cache (FAA index and charts)</td><td><code>Output/PilotTablet/cache/charts/</code></td></tr>
+  <tr><td>ChartFox sign-in</td><td><code>Output/PilotTablet/auth/</code></td></tr>
+  <tr><td>Exported flight plans</td><td><code>Output/FMS plans/</code></td></tr>
+  <tr><td>Server settings (port, network)</td><td><code>Resources/plugins/PilotTabletXP/config.json</code></td></tr>
+</table>
+
+<!-- ================================================================== -->
+<h2 id="config"><span class="num">23</span>Network, security and config.json</h2>
+<p>The plugin runs a small web server on the X-Plane PC, on port <b>8787</b>. Your devices read everything from it over your home network;
+nothing is sent to FlySimDev. Navigation data comes from X-Plane itself, and if you have a Navigraph update in <code>Custom Data</code>, the tablet uses it.</p>
+<div class="warn"><p>Anyone on your home network can open the tablet and control the sim (radios, pushback, reposition).
+To allow only the X-Plane PC itself, set <code>"bind": "127.0.0.1"</code> in <code>config.json</code>.</p></div>
+<p>Settings go in <code>X-Plane 12/Resources/plugins/PilotTabletXP/config.json</code>. The file is optional; create it with a text editor if you need it:</p>
+<pre><code>{
+  "port": 8787,
+  "bind": "0.0.0.0"
+}</code></pre>
+<table>
+  <tr><th>Key</th><th>Default</th><th>Meaning</th></tr>
+  <tr><td><code>port</code></td><td><code>8787</code></td><td>Web server port. Change it if another program uses 8787, then use <span class="ui">Restart web server</span>.</td></tr>
+  <tr><td><code>bind</code></td><td><code>"0.0.0.0"</code></td><td>Network address to listen on. <code>"0.0.0.0"</code> allows other devices; <code>"127.0.0.1"</code> allows only this PC.</td></tr>
+  <tr><td><code>chartfoxClientId</code></td><td>built in</td><td>Only needed for builds without a built-in ChartFox client id. Normally you never set it.</td></tr>
+</table>
+
+<!-- ================================================================== -->
+<h2 id="troubleshooting"><span class="num">24</span>Troubleshooting</h2>
+<h4>FSD Pilot Tablet is not in the Plugins menu.</h4>
+<p>Check the folder layout: the path must be <code>Resources/plugins/PilotTabletXP/win_x64/</code> (or <code>mac_x64</code>, <code>lin_x64</code>).
+A common mistake is an extra folder level, such as <code>plugins/PilotTabletXP/PilotTabletXP/win_x64</code>. On a Mac, also see the note under <a href="#install">Installation</a>.</p>
+<h4>My phone or tablet can't connect.</h4>
+<p>Make sure it's on the same Wi-Fi network as the PC (not a guest network, and not mobile data). Allow X-Plane through Windows Firewall on private networks.
+If the connection window says <b>Web server NOT running</b>, another program uses port 8787: change <code>"port"</code> in <code>config.json</code> and use <span class="ui">Restart web server</span>.</p>
+<h4>The tablet inside X-Plane stays on "Loading" or shows an error.</h4>
+<p>Use <span class="ui">Plugins › FSD Pilot Tablet › Reload tablet</span>. Check that <code>PilotTabletXP/win_x64/cef/</code> exists and that your antivirus didn't remove
+<code>PilotTabletWeb.exe</code>. Meanwhile you can always use the tablet in a browser (<span class="ui">Open tablet in browser</span>).</p>
+<h4>The map has no background.</h4>
+<p>Map backgrounds come from the internet. Without a connection, choose the <span class="ui">Offline</span> base map in <span class="ui">Layers</span>; navaids, airspaces, diagrams and your plan still show.</p>
+<h4>No procedures, or "Unknown airport".</h4>
+<p>Navigation data loads in a few seconds after X-Plane starts; <span class="ui">Settings › Connection</span> and the connection window show the progress.
+Procedures come from X-Plane's CIFP data; some small airfields have none.</p>
+<h4>Send to X-Plane does nothing in my add-on aircraft.</h4>
+<p>Many add-on FMCs don't use X-Plane's FMS. Use <span class="ui">Save .fms</span> and load the plan from the aircraft's FMC (it is saved in <code>Output/FMS plans</code>).</p>
+<h4>A key does something else in X-Plane too.</h4>
+<p>Choose a key combination X-Plane doesn't use, or remove the X-Plane binding.</p>
+<h4>Something else seems wrong.</h4>
+<p>Open <code>X-Plane 12/Log.txt</code> and look for lines starting with <code>PilotTablet:</code>. Please include them when you
+<a href="https://github.com/flysimdev/PilotTabletXP/issues">report a problem</a>.</p>
+
+<!-- ================================================================== -->
+<h2 id="faq"><span class="num">25</span>Frequently asked questions</h2>
+<h4>Is Pilot Tablet free?</h4>
+<p>Yes. If you like it, a <a href="#support">donation</a> is welcome.</p>
+<h4>Do I need Navigraph or a subscription?</h4>
+<p>No. Pilot Tablet uses the navigation data that comes with X-Plane. If you have a Navigraph update installed, it uses that automatically.
+FAA charts need no account; ChartFox charts need a free ChartFox account.</p>
+<h4>Can I use the tablet in VR?</h4>
+<p>Yes, on Windows the tablet opens as a VR window automatically.</p>
+<h4>Can I use several devices at once?</h4>
+<p>Yes, and the in-sim tablet too. They all share the same plan, notes, checklist progress and logbook.</p>
+<h4>Does it work with add-on aircraft?</h4>
+<p>Yes. The map, plan, charts, weather, notes and log work with every aircraft. Checklists are picked by ICAO type; for other aircraft, choose a generic one or write your own.
+Some study-level aircraft manage fuel, payload or the FMS themselves (see <a href="#troubleshooting">Troubleshooting</a>).</p>
+<h4>Does it slow down X-Plane?</h4>
+<p>Very little. The tablet runs in its own process, and the plugin only reads a snapshot of the sim each frame. If needed, choose <span class="ui">Eco</span> in <span class="ui">Settings › Display › Update rate</span>.</p>
+<h4>Why is the Windows download so big?</h4>
+<p>The tablet inside X-Plane brings its own Chromium browser engine (see <a href="#install">Installation</a>). On macOS and Linux, which don't have the in-sim window yet, the plugin is small.</p>
+
+<!-- ================================================================== -->
+<h2 id="support"><span class="num">26</span>Support Pilot Tablet</h2>
+<p>Pilot Tablet is free. If it makes your flying easier, a donation helps FlySimDev keep building tools for flight simmers.
+Use the <span class="ui">Donate</span> button in the tablet's top bar, or <span class="ui">Plugins › FSD Pilot Tablet › Support FlySimDev (donate)</span>.</p>
+<ul>
+  <li>Donate (PayPal): <a href="https://www.paypal.com/donate/?hosted_button_id=KHUJKNM8PXR7E">paypal.com/donate</a></li>
+  <li>Download and updates: <a href="https://github.com/flysimdev/PilotTabletXP/releases">github.com/flysimdev/PilotTabletXP/releases</a></li>
+  <li>Questions and bug reports: <a href="https://github.com/flysimdev/PilotTabletXP/issues">github.com/flysimdev/PilotTabletXP/issues</a></li>
+  <li>More plugins and tools: <a href="https://github.com/flysimdev">github.com/flysimdev</a></li>
+</ul>
+<p>Thank you, and happy flying!</p>
+
+<p class="foot">Pilot Tablet <span data-version>1.0.0</span> · © FlySimDev · For flight simulation use only; not for real-world navigation.
+Map data © OpenStreetMap contributors, Esri and others as shown on the map. FAA charts are public domain. ChartFox is a separate service with its own terms.</p>
+
+</div>
+</main>
+</body>
+</html>
